@@ -42,7 +42,6 @@ import org.apache.solr.common.SolrDocumentList;
 import org.apache.solr.common.SolrInputDocument;
 import org.apache.solr.common.SolrInputField;
 import org.apache.solr.core.NodeConfig;
-import org.apache.solr.servlet.SolrDispatchFilter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -73,6 +72,11 @@ import static de.calamanari.adl.solr.DefaultAdlSolrType.SOLR_STRING;
 public class EmbeddedSolrServerUtils {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(EmbeddedSolrServerUtils.class);
+
+    /**
+     * System property name for configuration of embedded Solr server
+     */
+    private static final String SOLR_INSTALL_DIR_ATTRIBUTE = "solr.install.dir";
 
     /**
      * Project root directory
@@ -421,7 +425,7 @@ public class EmbeddedSolrServerUtils {
             Files.createDirectories(solrHomePath);
 
             LOGGER.trace("Creating embedded solr-server instance '{}' with config-set '{}' at {} ...", name, configSetName, solrHomePath);
-            System.setProperty(SolrDispatchFilter.SOLR_INSTALL_DIR_ATTRIBUTE, SOLR_INSTALL_PATH.toString());
+            System.setProperty(SOLR_INSTALL_DIR_ATTRIBUTE, SOLR_INSTALL_PATH.toString());
 
             NodeConfig.NodeConfigBuilder builder = new NodeConfig.NodeConfigBuilder(configSetName, solrHomePath)
                     .setConfigSetBaseDirectory(SOLR_CONFIGSETS_PATH.toString());
