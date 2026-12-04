@@ -97,7 +97,7 @@ public class ResettableScpContext implements SolrConversionProcessContext {
                             mappingConfig, globalVariablesTemplate, flagsTemplate));
         }
         this.globalVariablesTemplate = globalVariablesTemplate == null ? new HashMap<>() : globalVariablesTemplate;
-        this.globalFlagsTemplate = flagsTemplate = flagsTemplate == null ? new HashSet<>() : flagsTemplate;
+        this.globalFlagsTemplate = flagsTemplate == null ? new HashSet<>() : flagsTemplate;
         this.mappingConfig = mappingConfig;
         this.reset();
     }
